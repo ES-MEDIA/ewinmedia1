@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-body;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-accent-red/30 text-white;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-bg-secondary; }
+  ::-webkit-scrollbar-thumb { @apply bg-bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-accent-red/50; }
+}
+
+@layer components {
+  .skeleton {
+    @apply bg-bg-tertiary rounded animate-shimmer;
+    background: linear-gradient(90deg, #1a1a1a 25%, #252525 50%, #1a1a1a 75%);
+    background-size: 200% 100%;
+  }
+
+  .card {
+    @apply bg-bg-card border border-bg-border rounded-xl overflow-hidden transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-accent-red/30 hover:shadow-red-glow hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-accent-red hover:bg-accent-red-dark text-white font-semibold px-6 py-2.5 rounded-lg transition-all duration-200 active:scale-95 inline-flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-tertiary hover:bg-bg-border text-text-primary font-medium px-6 py-2.5 rounded-lg transition-all duration-200 inline-flex items-center gap-2 border border-bg-border;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-bg-tertiary px-4 py-2 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .input-field {
+    @apply w-full bg-bg-secondary border border-bg-border rounded-lg px-4 py-2.5 text-text-primary placeholder-text-muted focus:outline-none focus:border-accent-red/50 focus:ring-1 focus:ring-accent-red/30 transition-all;
+  }
+
+  .section-title {
+    @apply font-display text-4xl text-text-primary tracking-wide;
+  }
+
+  .category-badge {
+    @apply text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-md;
+  }
+
+  .breaking-dot {
+    @apply w-2 h-2 bg-accent-red rounded-full animate-pulse-red;
+  }
+
+  /* Article content styles */
+  .article-content {
+    @apply prose prose-invert prose-lg max-w-none;
+  }
+  .article-content h2 { @apply font-display text-3xl text-text-primary mt-8 mb-4; }
+  .article-content h3 { @apply font-heading font-bold text-xl text-text-primary mt-6 mb-3; }
+  .article-content p { @apply text-text-secondary leading-relaxed mb-4; }
+  .article-content a { @apply text-accent-red hover:underline; }
+  .article-content blockquote { @apply border-l-4 border-accent-red pl-4 italic text-text-secondary; }
+  .article-content img { @apply rounded-xl w-full object-cover; }
+
+  /* Admin layout */
+  .admin-card {
+    @apply bg-bg-secondary border border-bg-border rounded-xl p-6;
+  }
+
+  .stat-card {
+    @apply admin-card flex items-center gap-4;
+  }
+}
+
+/* Ticker animation */
+.ticker-wrap { overflow: hidden; }
+.ticker-inner { display: flex; white-space: nowrap; animation: ticker 40s linear infinite; }
+.ticker-inner:hover { animation-play-state: paused; }
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(to top, rgba(15,15,15,1) 0%, rgba(15,15,15,0.7) 40%, rgba(15,15,15,0.1) 100%);
+}
+
+/* Red line decoration */
+.red-line::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 100%;
+  background: #e63946;
+  margin-right: 12px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+/* TipTap editor */
+.ProseMirror {
+  @apply min-h-[400px] p-4 focus:outline-none text-text-primary;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-text-muted pointer-events-none float-left h-0;
+}
